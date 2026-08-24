@@ -1,0 +1,63 @@
+.certificate {
+  position: relative;
+  display: grid;
+  width: min(100%, 820px);
+  aspect-ratio: 1.414 / 1;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(38deg, transparent 0 77%, var(--certificate-ribbon-light) 77% 82%, var(--certificate-ribbon-mid) 82% 87%, var(--blue-deep) 87% 92%, var(--certificate-ribbon-dark) 92%) top right / 30% 34% no-repeat,
+    linear-gradient(38deg, var(--certificate-ribbon-dark) 0 8%, var(--blue-deep) 8% 13%, var(--certificate-ribbon-mid) 13% 18%, var(--certificate-ribbon-light) 18% 23%, transparent 23%) bottom left / 30% 34% no-repeat,
+    var(--paper);
+  color: var(--ink-950);
+  box-shadow: 0 22px 55px rgb(0 0 0 / 0.3);
+}
+
+.certificate::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0 88%, var(--certificate-shadow) 88% 89%, transparent 89%);
+  content: "";
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 72%;
+  text-align: center;
+}
+
+.title {
+  margin: 8% 0 5%;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 4.2vw, 54px);
+  font-weight: 800;
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.title span { display: block; }
+.title span:first-child { color: var(--blue-deep); font-size: 1.18em; letter-spacing: 0.03em; }
+.title span:last-child { color: var(--ink-950); font-size: 0.62em; margin-top: 2%; }
+.awarded { margin: 0; font-size: clamp(9px, 1.2vw, 14px); letter-spacing: 0.08em; text-transform: uppercase; }
+.recipient { margin: 7% 0 2%; color: var(--certificate-ink); font-family: var(--font-sans); font-size: clamp(24px, 4vw, 52px); font-weight: 400; }
+.rule { width: 78%; height: 2px; margin: 0 auto 3%; background: var(--ink-950); }
+.course { max-width: 80%; margin: 0 auto; font-size: clamp(12px, 1.3vw, 16px); }
+.seal { width: clamp(48px, 8vw, 88px); aspect-ratio: 1; margin: 4% auto 1%; border: 5px solid var(--seal-border); border-radius: 50%; background: linear-gradient(var(--seal-light), var(--seal-dark)); box-shadow: 0 0 0 5px var(--seal-ring), 0 10px 0 -2px var(--seal-dark); }
+.signatureRow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 7%; width: 82%; margin: 5% auto 0; color: var(--certificate-ink); }
+.signature { min-width: 0; padding-top: 6px; font-size: clamp(10px, 1vw, 13px); }
+.signature strong { display: block; margin-bottom: 3px; color: var(--blue-deep); font-family: var(--font-sans); font-size: clamp(12px, 1.35vw, 17px); font-weight: 700; }
+.signature span { display: block; }
+
+@media (max-width: 560px) {
+  .content { width: 82%; }
+  .title { margin: 4% 0 3%; font-size: clamp(14px, 6vw, 24px); }
+  .awarded { font-size: 7px; }
+  .recipient { margin: 4% 0 1%; font-size: clamp(18px, 5.2vw, 28px); }
+  .course { font-size: 8px; }
+  .seal { width: 32px; margin: 3% auto 0; border-width: 3px; box-shadow: 0 0 0 3px var(--seal-ring); }
+  .signatureRow { gap: 4%; width: 92%; margin-top: 3%; }
+  .signature { padding-top: 2px; font-size: 7px; }
+  .signature strong { margin-bottom: 1px; font-size: 9px; }
+}
