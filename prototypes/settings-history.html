@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificreate - Settings &amp; History</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark">C</div><div><div class="brand-name">Certificreate</div><div class="brand-subtitle">Certificate studio</div></div></div>
+      <div class="topbar-actions"><button class="quiet-button">Workspace</button><button class="icon-button" aria-label="Close settings">&#10005;</button></div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">Studio settings</p>
+      <h1 class="page-title">Your signature, built in.</h1>
+      <p class="page-intro">Set the details that should feel consistent across every certificate, then pick up where you left off.</p>
+
+      <div class="settings-grid">
+        <section class="panel">
+          <div class="panel-header"><h2 class="panel-title">Brand settings</h2><p class="panel-kicker">Saved privately in this browser.</p></div>
+          <div class="panel-body form-stack">
+            <div class="field"><label for="brand-name">Instructor / signatory</label><input id="brand-name" value="Brad Traversy"><span class="field-note">This becomes the default on new certificates.</span></div>
+            <div class="field"><span class="field-label">Logo mark</span><div class="upload-box"><div><strong>Upload a transparent logo</strong><span>PNG or SVG, up to 2 MB</span></div></div></div>
+            <div class="field"><span class="field-label">Certificate accent</span><div class="swatch-row"><button class="swatch swatch-blue active" aria-label="Blue accent"></button><button class="swatch swatch-gold" aria-label="Gold accent"></button><button class="swatch swatch-ink" aria-label="Ink accent"></button></div></div>
+            <div class="divider"></div>
+            <div class="button-row"><button class="quiet-button">Reset defaults</button><button class="primary-button">Save settings</button></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header section-heading"><div><h2 class="panel-title">Certificate history</h2><p class="panel-kicker">12 certificates saved on this device</p></div><button class="text-button">Clear all</button></div>
+          <div class="panel-body">
+            <div class="history-list">
+              <article class="history-item"><div class="history-meta"><div><h3 class="history-name">Maya Rodriguez</h3><p class="history-course">Advanced React &amp; Next.js</p><p class="history-date">Created Aug 24, 2026 · Black Border</p></div><div class="history-actions"><button class="text-button">Reopen</button><button class="text-button">PNG</button></div></div></article>
+              <article class="history-item"><div class="history-meta"><div><h3 class="history-name">Jordan Kim</h3><p class="history-course">Modern JavaScript from Scratch</p><p class="history-date">Created Aug 22, 2026 · Black Border</p></div><div class="history-actions"><button class="text-button">Reopen</button><button class="text-button">PNG</button></div></div></article>
+              <article class="history-item"><div class="history-meta"><div><h3 class="history-name">Amara Okafor</h3><p class="history-course">Full Stack Web Development</p><p class="history-date">Created Aug 18, 2026 · Modern Seal</p></div><div class="history-actions"><button class="text-button">Reopen</button><button class="text-button">PNG</button></div></div></article>
+            </div>
+            <div class="button-row history-footer"><button class="secondary-button">Load more history</button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
