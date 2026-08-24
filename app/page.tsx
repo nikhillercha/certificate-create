@@ -39,17 +39,17 @@ export default function Home() {
               <p className="mt-1 text-xs text-ink-500">Your certificate preview starts here.</p>
             </div>
             <dl className="space-y-5 p-5">
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Recipient name</dt><dd className="mt-2 text-sm">{certificateData.recipientName}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Course or achievement</dt><dd className="mt-2 text-sm">{certificateData.courseTitle}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Completion date</dt><dd className="mt-2 text-sm">{certificateData.date}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Instructor / signatory</dt><dd className="mt-2 text-sm">{certificateData.instructorName}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Recipient name</dt><dd className="mt-2 text-sm">{certificateData.recipientName}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Course or achievement</dt><dd className="mt-2 text-sm">{certificateData.courseTitle}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Completion date</dt><dd className="mt-2 text-sm">{certificateData.date}</dd></div>
+              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Instructor / signatory</dt><dd className="mt-2 text-sm">{certificateData.instructorName}</dd></div>
             </dl>
           </aside>
 
           <section className="overflow-hidden rounded-md border border-line-dark bg-ink-800/70 shadow-2xl">
             <div className="flex items-center justify-between border-b border-line-dark p-5">
               <div><h2 className="text-sm font-semibold tracking-wide">Live preview</h2><p className="mt-1 text-xs text-ink-500">Certificate / landscape</p></div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Ready</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Ready</span>
             </div>
             <div className="grid min-h-[440px] place-items-center bg-ink-900/60 p-4 sm:p-8">
               <CertificateTemplate data={certificateData} />

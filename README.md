@@ -1,14 +1,19 @@
-# AI-Certificate-Generator
+# Certificreate
 
-A Next.js application for creating certificates.
+Certificreate is a Next.js application for creating polished course-completion
+certificates. The current experience previews a reference-based certificate with
+recipient, course, completion date, and instructor details.
 
 ## Development
 
+Install dependencies and start the development server:
+
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Commands
 
@@ -17,37 +22,21 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `npm run start` - start the production server
 - `npm run lint` - run ESLint
 
-## Getting Started
+## Current Scope
 
-First, run the development server:
+The first release is a local-only certificate studio. It currently includes the
+certificate template and preview workspace. Form editing, PNG/PDF export, local
+brand settings, certificate history, and additional templates are planned next.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+No test runner or automated test command is configured yet.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/` - Next.js App Router pages and global styles
+- `components/certificate/` - reusable certificate template component
+- `public/` - static assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The planned deployment target is Render. Production deployment configuration
+will be added as the export and rendering pipeline is implemented.
