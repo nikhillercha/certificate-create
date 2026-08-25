@@ -20,9 +20,12 @@ AI-Certificate-Generator is a Next.js application for creating certificates.
 - Build: `npm run build`
 - Production server: `npm run start`
 - Lint: `npm run lint`
+- Test: `npm test`
+- Test watch: `npm run test:watch`
 
-There is no test command configured yet, so automated testing is not currently a
-gate. Add a test runner deliberately before treating tests as required.
+Unit tests use Vitest and live next to the source they cover. Keep tests focused
+on pure logic with assertable inputs and outputs; use browser and build checks
+for UI and integration behavior.
 
 There is no `verify` command or GitHub workflow configured yet. CI is optional and
 can be added when the project needs automatic GitHub checks.
