@@ -1,6 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import { CertificateTemplate } from "@/components/certificate/CertificateTemplate";
 
-const certificateData = {
+type CertificateFormValues = {
+  recipientName: string;
+  courseTitle: string;
+  date: string;
+  instructorName: string;
+};
+
+const initialValues: CertificateFormValues = {
   recipientName: "Maya Rodriguez",
   courseTitle: "Advanced React & Next.js",
   date: "24/08/2026",
@@ -8,6 +18,17 @@ const certificateData = {
 };
 
 export default function Home() {
+  const [formValues, setFormValues] = useState<CertificateFormValues>(initialValues);
+  const fieldClassName =
+    "mt-2 w-full rounded-md border border-line bg-ink-900/60 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-blue focus:ring-2 focus:ring-blue/25";
+
+  const updateField = (field: keyof CertificateFormValues, value: string) => {
+    setFormValues((current) => ({
+      ...current,
+      [field]: value,
+    }));
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-line-dark px-6 py-5 lg:px-12">
@@ -33,26 +54,75 @@ export default function Home() {
         </p>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(280px,0.7fr)_minmax(0,1.5fr)]">
-          <aside className="h-fit rounded-md border border-line-dark bg-ink-800/70 shadow-2xl">
-            <div className="border-b border-line-dark p-5">
+          <aside className="h-fit overflow-hidden rounded-xl border border-line-dark bg-ink-800/70 shadow-2xl">
+            <div className="border-b border-line-dark bg-ink-900/40 p-5">
               <h2 className="text-sm font-semibold tracking-wide">Certificate details</h2>
               <p className="mt-1 text-xs text-ink-500">Your certificate preview starts here.</p>
             </div>
-            <dl className="space-y-5 p-5">
-              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Recipient name</dt><dd className="mt-2 text-sm">{certificateData.recipientName}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Course or achievement</dt><dd className="mt-2 text-sm">{certificateData.courseTitle}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Completion date</dt><dd className="mt-2 text-sm">{certificateData.date}</dd></div>
-              <div><dt className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Instructor / signatory</dt><dd className="mt-2 text-sm">{certificateData.instructorName}</dd></div>
-            </dl>
+
+            <form className="space-y-5 p-5">
+              <div>
+                <label htmlFor="recipientName" className="text-[11px] font-bold uppercase tracking-widest text-ink-500">
+                  Recipient name
+                </label>
+                <input
+                  id="recipientName"
+                  value={formValues.recipientName}
+                  onChange={(event) => updateField("recipientName", event.target.value)}
+                  className={fieldClassName}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="courseTitle" className="text-[11px] font-bold uppercase tracking-widest text-ink-500">
+                  Course or achievement
+                </label>
+                <input
+                  id="courseTitle"
+                  value={formValues.courseTitle}
+                  onChange={(event) => updateField("courseTitle", event.target.value)}
+                  className={fieldClassName}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="date" className="text-[11px] font-bold uppercase tracking-widest text-ink-500">
+                  Completion date
+                </label>
+                <input
+                  id="date"
+                  value={formValues.date}
+                  onChange={(event) => updateField("date", event.target.value)}
+                  className={fieldClassName}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="instructorName" className="text-[11px] font-bold uppercase tracking-widest text-ink-500">
+                  Instructor / signatory
+                </label>
+                <input
+                  id="instructorName"
+                  value={formValues.instructorName}
+                  onChange={(event) => updateField("instructorName", event.target.value)}
+                  className={fieldClassName}
+                />
+              </div>
+            </form>
           </aside>
 
-          <section className="overflow-hidden rounded-md border border-line-dark bg-ink-800/70 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-line-dark p-5">
-              <div><h2 className="text-sm font-semibold tracking-wide">Live preview</h2><p className="mt-1 text-xs text-ink-500">Certificate / landscape</p></div>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-ink-500">Ready</span>
+          <section className="overflow-hidden rounded-xl border border-line-dark bg-ink-800/70 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-line-dark bg-ink-900/40 p-5">
+              <div>
+                <h2 className="text-sm font-semibold tracking-wide">Live preview</h2>
+                <p className="mt-1 text-xs text-ink-500">Certificate / landscape</p>
+              </div>
+              <span className="rounded-full border border-line bg-ink-900/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-ink-500">
+                Ready
+              </span>
             </div>
             <div className="grid min-h-[440px] place-items-center bg-ink-900/60 p-4 sm:p-8">
-              <CertificateTemplate data={certificateData} />
+              <CertificateTemplate data={formValues} />
             </div>
           </section>
         </div>
