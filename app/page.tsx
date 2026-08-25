@@ -19,6 +19,8 @@ const initialValues: CertificateFormValues = {
 
 export default function Home() {
   const [formValues, setFormValues] = useState<CertificateFormValues>(initialValues);
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
   const fieldClassName =
     "mt-2 w-full rounded-md border border-line bg-ink-900/60 px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-blue focus:ring-2 focus:ring-blue/25";
 
@@ -27,6 +29,35 @@ export default function Home() {
       ...current,
       [field]: value,
     }));
+  };
+
+  const exportPng = async () => {
+    setIsExporting(true);
+    setExportError(null);
+
+    try {
+      const response = await fetch("/api/export/png", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formValues),
+      });
+
+      if (!response.ok) {
+        throw new Error("The certificate could not be exported.");
+      }
+
+      const blob = await response.blob();
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = downloadUrl;
+      link.download = "certificate.png";
+      link.click();
+      URL.revokeObjectURL(downloadUrl);
+    } catch {
+      setExportError("Export failed. Check your connection and try again.");
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -117,13 +148,23 @@ export default function Home() {
                 <h2 className="text-sm font-semibold tracking-wide">Live preview</h2>
                 <p className="mt-1 text-xs text-ink-500">Certificate / landscape</p>
               </div>
-              <span className="rounded-full border border-line bg-ink-900/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-ink-500">
-                Ready
-              </span>
+              <button
+                type="button"
+                onClick={exportPng}
+                disabled={isExporting}
+                className="border border-blue px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-blue transition hover:bg-blue hover:text-ink-950 disabled:cursor-wait disabled:opacity-50"
+              >
+                {isExporting ? "Exporting..." : "Export PNG"}
+              </button>
             </div>
             <div className="grid min-h-[440px] place-items-center bg-ink-900/60 p-4 sm:p-8">
               <CertificateTemplate data={formValues} />
             </div>
+            {exportError ? (
+              <p className="border-t border-line-dark px-5 py-3 text-xs text-red" role="alert">
+                {exportError}
+              </p>
+            ) : null}
           </section>
         </div>
       </main>
